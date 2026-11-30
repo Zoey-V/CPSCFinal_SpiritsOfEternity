@@ -31,7 +31,7 @@ public abstract class UnitSuper {
 		int result;
 		int defence = isPhysical ? this.defencePhys : this.defenceSpirit;
 		
-		result = (int) (damage*(1-(defence/(defence+50))));
+		result = (int) (damage*(1-(defence/(defence+150))));
 		
 		unit.dealDamage(result);
 	}
