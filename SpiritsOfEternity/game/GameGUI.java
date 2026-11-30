@@ -192,12 +192,11 @@ public class GameGUI extends JFrame {
 	
 
 	public void updateSceneDisplay() {
-	    
+		//something to fill battle log in event handler
+		//or battle engine?
+		//idk consolidate it somehwere for race conditions
+		//then also have to handle the active mon (in battle engine) and read it to here
 		
-	    //lblTitle.setText(currentScene.getTitle());
-	    //sceneDescription.setText(currentScence.getTitle() + "\n"+ currentScence.getDescription());
-	    //System.out.println(currentScence);
-	   
 	    
 	    
 	    //userInventory.setText(game.getPlayer().getInventoryText());
