@@ -40,6 +40,7 @@ public class GameGUI extends JFrame {
 	private JButton SAVE;
 	private JButton LOAD;
 	private JButton CLOSE;
+	int menuState=0;
 
 	
 	public static void main(String[] args) {

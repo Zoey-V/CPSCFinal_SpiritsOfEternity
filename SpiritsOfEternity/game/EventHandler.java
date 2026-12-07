@@ -4,9 +4,7 @@
 
 package game;
 
-
 import java.util.ArrayList;
-import java.util.List;
 public class EventHandler {
     public static void main(String[] args) {
     	
@@ -18,7 +16,7 @@ public class EventHandler {
     	
     	
     	for(CombatEvent turn : events) {
-    		turn.getMove().Execute(turn.getUser(), turn.getTarget());
+    		turn.getMove().execute(turn.getUser(), turn.getTarget());
     		//yayworlD <3
     	}
     }

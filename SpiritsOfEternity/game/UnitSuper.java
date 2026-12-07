@@ -1,5 +1,7 @@
 package game;
 
+import java.util.List;
+
 public abstract class UnitSuper {
 	private int powerSpirit = 49;
 	private int powerPhys = 51;
@@ -7,22 +9,33 @@ public abstract class UnitSuper {
 	private int defenceSpirit = 1000001;
 	private int defencePhys = 999999; 
 	private int element = 0;
+	private int speed = 7;
 	private String name = "bunny"; 
 	private int ID;
-	//Default case is the Immortal But Improbably Strong Bnnuy <3
+	private List<Moves> movelist; //this line ONLY exists due to current movelist hardcoding schema, and fatigue
+	//Otherwise, would only be learnables
+	
+	//Default case is the Immortal But Improbably Weak Bnnuy <3
 	//if this shows up in normal play due to invalid constructors may god save you
 	//and me trying to patch it
-
-	public UnitSuper(int ID, String name, int element, int healthMax, int powerSpirit, int powerPhys, int defenceSpirit, int defencePhys) {
+	
+	//if add move learning, add List<MovesSuper> learn to parameters
+	public UnitSuper(int ID, String name, int element, int healthMax, int powerSpirit, int powerPhys, int defenceSpirit, int defencePhys, int speed, List<Moves> moves) {
 		this.name = name;
 		this.ID = ID;
+		//ID currently does not matter, WILL matter if I can get csv indexing up for unit loading
+		//unit stats are hardcoded anyways so... classes work for now.
 		this.element = element;
+		
+		this.movelist = moves; //this is a horrible way to do this for a full scope game, but functions wonderfully at small scales here ;-;
 		if(ID!=-1) {
 			this.powerSpirit = powerSpirit;
 			this.powerPhys = powerPhys;
 			this.defenceSpirit = defenceSpirit; 
 			this.defencePhys = defencePhys;
 			this.healthMax = healthMax;
+			this.speed = speed;
+			//this.LearnableMoves = learn
 		}
 		//if ID = -1 use default, for Bunny secret later :D :D :D
     }
@@ -39,8 +52,11 @@ public abstract class UnitSuper {
 	
 	public String getName() {return name;}
 	public int getHealthMax() {return healthMax;}
+	public int getSpeed() {return speed;}
 	public int getDefenceSpirit() {return defenceSpirit;}
 	public int getDefencePhys() {return defencePhys;}
 	public int getSpiritPower() { return powerSpirit; }
 	public int getPhysicalPower() { return powerPhys; }
+	
+	public List<Moves> getMoves() { return movelist; }
 }
