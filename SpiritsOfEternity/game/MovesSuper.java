@@ -46,6 +46,30 @@ public abstract class MovesSuper {
         	
         	//deals final damage, move typed properly
         	target.getUnitType().damage(result, isPhysical, target);
+        	GameGUI.updateCombatLog(target.getUnitType().getName() + " took " + result + " damage!");
+        	if(target.getHealth() <= 0) {
+        		if(target.allegiance) {
+        			boolean swapped = false;
+        			for(Unit unit:Player.getTeam()) {
+        				if(unit.isAlive()) {
+        					Player.swapActiveUnit(Player.getTeam().indexOf(unit));
+        					swapped = true;
+        					break;
+        				}
+        			}
+        		}else {
+        			boolean swapped = false;
+        			for(Unit unit:CombatHandler.getEnemyTeam()) {
+        				if(unit.isAlive()) {
+        					CombatHandler.swapActiveUnit(CombatHandler.getEnemyTeam().indexOf(unit));
+        					swapped = true;
+        					break;
+        				}
+        			}
+        		}
+        		
+        		GameGUI.updateCombatLog(target.getUnitType().getName() + " perished!!");
+        	}
     	}
     }
 

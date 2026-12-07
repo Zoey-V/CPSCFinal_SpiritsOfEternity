@@ -1,6 +1,7 @@
 package game;
 
 import java.util.List;
+import java.util.Arrays;
 
 public abstract class UnitSuper {
 	private int powerSpirit = 49;
@@ -12,8 +13,8 @@ public abstract class UnitSuper {
 	private int speed = 7;
 	private String name = "bunny"; 
 	private int ID;
-	private List<Moves> movelist; //this line ONLY exists due to current movelist hardcoding schema, and fatigue
-	//Otherwise, would only be learnables
+	private List<Moves> movelist = Arrays.asList(null,null,null,null); 
+	//only learnables were intended for the Super but Minimum Viable Product comes first
 	
 	//Default case is the Immortal But Improbably Weak Bnnuy <3
 	//if this shows up in normal play due to invalid constructors may god save you
@@ -25,9 +26,15 @@ public abstract class UnitSuper {
 		this.ID = ID;
 		//ID currently does not matter, WILL matter if I can get csv indexing up for unit loading
 		//unit stats are hardcoded anyways so... classes work for now.
-		this.element = element;
 		
-		this.movelist = moves; //this is a horrible way to do this for a full scope game, but functions wonderfully at small scales here ;-;
+		//horrible solution to this to get min via prod
+		this.movelist = moves; 
+		int index=0;
+		for(Moves move : moves) {
+			this.movelist.set(index, move);
+			index++;
+		}
+		
 		if(ID!=-1) {
 			this.powerSpirit = powerSpirit;
 			this.powerPhys = powerPhys;

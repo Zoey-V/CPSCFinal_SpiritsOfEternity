@@ -1,6 +1,12 @@
-//GUI code sourced from: Kanemoto
+
 //finished initial refactor 11/28-11/29 (midnight, boo)
 //Display correctly... *displays*, just need to resize + get stuff to fill it so I can start coding displays
+
+/*
+Source: katkanemoto
+Modified by: Zoey-V
+Changes: massive refactor, used as template. Gutted out inventory/scene system, replaced with move and menu state machine.
+*/
 
 package game;
 
@@ -40,9 +46,12 @@ public class GameGUI extends JFrame {
 	private JButton SAVE;
 	private JButton LOAD;
 	private JButton CLOSE;
-	int menuState=0;
-
+	int menuState=1;
+	static private String combatLog;
 	
+	public static void updateCombatLog(String text) {
+		combatLog.concat(text+"\n");
+	}
 	public static void main(String[] args) {
         //game.play();
 		
@@ -85,6 +94,17 @@ public class GameGUI extends JFrame {
 		action1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
+				if(menuState == 1) {
+					if(Player.ActiveUnit.getMoveIndex(1) != null && Player.ActiveUnit.getMoveIndex(1).getStamina() > 0) {
+						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(1).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));     
+						Player.ActiveUnit.getMoveIndex(1).useStamina();
+					}
+				}else if(menuState ==2) {
+					if(Player.getTeamIndex(1) != null && Player.getActiveUnitIndex() != 1) {
+						Player.swapActiveUnit(1);
+					}
+				}
+				
 				updateSceneDisplay();
 			}
 		});
@@ -93,6 +113,18 @@ public class GameGUI extends JFrame {
 		JButton action2 = new JButton("move2");
 		action2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				
+				if(menuState == 1) {
+					if(Player.ActiveUnit.getMoveIndex(2) != null && Player.ActiveUnit.getMoveIndex(2).getStamina() > 0) {
+						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(2).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
+						Player.ActiveUnit.getMoveIndex(2).useStamina();
+					}
+				}else if(menuState ==2) {
+					if(Player.getTeamIndex(2) != null && Player.getActiveUnitIndex() != 2) {
+						Player.swapActiveUnit(2);
+					}
+				}
+				
 				
 				updateSceneDisplay();
 			}
@@ -104,7 +136,16 @@ public class GameGUI extends JFrame {
 		action3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
-				
+				if(menuState == 3) {
+					if(Player.ActiveUnit.getMoveIndex(3) != null && Player.ActiveUnit.getMoveIndex(3).getStamina() > 0) {
+						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(3).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
+						Player.ActiveUnit.getMoveIndex(3).useStamina();
+					}
+				}else if(menuState ==2) {
+					if(Player.getTeamIndex(3) != null && Player.getActiveUnitIndex() != 3) {
+						Player.swapActiveUnit(3);
+					}
+				}
 				
 				updateSceneDisplay();
 			}
@@ -116,7 +157,17 @@ public class GameGUI extends JFrame {
 		action4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 
-	            
+				if(menuState == 1) {
+					if(Player.ActiveUnit.getMoveIndex(4) != null && Player.ActiveUnit.getMoveIndex(4).getStamina() > 0) {
+						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(4).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
+						Player.ActiveUnit.getMoveIndex(4).useStamina();
+					}
+				}else if(menuState ==2) {
+					if(Player.getTeamIndex(4) != null && Player.getActiveUnitIndex() != 4) {
+						Player.swapActiveUnit(4);
+					}
+				}
+				
 				updateSceneDisplay();
 			}
 		});
@@ -158,34 +209,58 @@ public class GameGUI extends JFrame {
 		
 		
 		
-		menu1 = new JButton("");
+		menu1 = new JButton("ACTION");
+		menu1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				menuState = 1;
+				updateSceneDisplay();
+			}
+		});
 		menu1.setBounds(10, 290, 140, 40);
 		contentPane.add(menu1);
 		
-		menu2 = new JButton("");
+		menu2 = new JButton("SWAP UNIT");
+		menu2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				menuState = 2;
+				updateSceneDisplay();
+			}
+		});
 		menu2.setBounds(10, 335, 140, 40);
 		contentPane.add(menu2);
 		
-		menu3 = new JButton("");
-		menu3.setBounds(10, 380, 140, 40);
-		contentPane.add(menu3);
+		//menu3 = new JButton("");
+		//menu3.setBounds(10, 380, 140, 40);
+		//contentPane.add(menu3);
 		
-		
+		/*
 		LOAD = new JButton("LOAD");
+		LOAD.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		LOAD.setBounds(91, 430, 60, 30);
 		contentPane.add(LOAD);
 		
 		SAVE = new JButton("SAVE");
+		SAVE.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		SAVE.setBounds(10, 430, 60, 30);
 		contentPane.add(SAVE);
+		*/
 		
+		/*
 		CLOSE = new JButton("");
 		CLOSE.setToolTipText("EXIT GAME");
 		CLOSE.setBackground(new Color(255, 0, 0));
 		CLOSE.setOpaque(true);
 		CLOSE.setBounds(530, 10, 15, 15);
 		contentPane.add(CLOSE);
-		
+		*/
 		
 		updateSceneDisplay();
 	}
@@ -193,18 +268,79 @@ public class GameGUI extends JFrame {
 	
 
 	public void updateSceneDisplay() {
+		Unit playerUnit = Player.getActiveUnit();
+		Unit enemyUnit = CombatHandler.getEnemyUnit();
+		//menu states: 0 = main, 1 = move select, 2 = swap select, 3 = save/load popup
+		
 		//something to fill battle log in event handler
 		//or battle engine?
-		//idk consolidate it somehwere for race conditions
+		//idk consolidate it somewhere for race conditions
 		//then also have to handle the active mon (in battle engine) and read it to here
 		
-	    
-	    
-	    //userInventory.setText(game.getPlayer().getInventoryText());
+		BattleLog.setText(combatLog);
+		
+		PlayerUnitInfo.setText(playerUnit.getUnitType().getName()+"\n"+playerUnit.getHealth()+"/"+playerUnit.getUnitType().getHealthMax());
 
-	    //btnChoice1.setText("<html>" + currentScence.getChoices().get(0).getText() + "</html>");
-	    
+		EnemyUnitInfo.setText(enemyUnit.getUnitType().getName()+"\n"+enemyUnit.getHealth()+"/"+enemyUnit.getUnitType().getHealthMax());
+		
+		PlayerTeamInfo.setText(Player.teamString());
+		
+		EnemyTeamInfo.setText(CombatHandler.teamString());
+		
+		
+	    //name moves if menu has moves open
+		if(menuState == 1) {
+			if(playerUnit.getMoveIndex(1) != null) {
+				action1.setText(playerUnit.getMoveIndex(1).getName());
+			}else {
+				action1.setText("");
+			}
+			
+			if(playerUnit.getMoveIndex(2) != null) {
+				action2.setText(playerUnit.getMoveIndex(2).getName());
+			}else {
+				action2.setText("");
+			}
+			
+			if(playerUnit.getMoveIndex(3) != null) {
+				action3.setText(playerUnit.getMoveIndex(3).getName());
+			}else {
+				action3.setText("");
+			}
+			
+			if(playerUnit.getMoveIndex(4) != null) {
+				action4.setText(playerUnit.getMoveIndex(4).getName());
+			}else {
+				action4.setText("");
+			}
+		}
 
-	    //btnPickup.setVisible(scene.getItem() != null);
+		//if swapping, show available units
+		if(menuState == 2) {
+			if(Player.getTeamIndex(1) != null) {
+				action1.setText(Player.getTeamIndex(1).getUnitType().getName());
+			}else {
+				action1.setText("");
+			}
+			
+			if(Player.getTeamIndex(2) != null) {
+				action2.setText(Player.getTeamIndex(2).getUnitType().getName());
+			}else {
+				action2.setText("");
+			}
+			
+			if(Player.getTeamIndex(3) != null) {
+				action3.setText(Player.getTeamIndex(3).getUnitType().getName());
+			}else {
+				action3.setText("");
+			}
+			
+			if(Player.getTeamIndex(4) != null) {
+				action4.setText(Player.getTeamIndex(4).getUnitType().getName());
+			}else {
+				action4.setText("");
+			}
+		}
+		
 	}
 }

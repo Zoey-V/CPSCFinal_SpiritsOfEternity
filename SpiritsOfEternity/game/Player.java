@@ -8,19 +8,29 @@ import java.util.List;
 import java.util.Arrays;
 
 public class Player {
-    public static void main(String[] args) {
-    	
-    }
-    public static void turn() {
-    	
-    }
-    //temporary fixed starting team
+	//temporary fixed starting team
     //IDs are dummy values because IDS are currently defunct, and if I can fix that I wont need to do this regardless
-    List<Unit> Team = Arrays.asList(new Unit(new Pyromancer(0)),new Unit(new Hamadryad(1)),new Unit(new Lithoform(2)),null,null,null);
+    
+	static List<Unit> Team = Arrays.asList(new Unit(new Pyromancer(0), true),new Unit(new Hamadryad(1), true),new Unit(new Lithoform(2), true),new Unit(new Valour(3), true));
     //For when I make this properly flexible
     //List<Unit> Team = Arrays.asList(new Unit[5]);
-    //Team.set()
+    //Team.set(xyz)
+    static Unit ActiveUnit = Team.get(0);
+
+    public static Unit getActiveUnit() {return ActiveUnit;}
+    public static int getActiveUnitIndex() {return Team.indexOf(ActiveUnit);}
+    public static Unit getTeamIndex(int index) {return Team.get(index);}
+    public static List<Unit> getTeam() {return Team;}
     
-    Unit ActiveUnit = Team.get(0);
+    public static void swapActiveUnit(int index) {ActiveUnit = Team.get(index);}
+    public static String teamString() {
+    	String text = "";
+    	for(Unit index :Team) {
+    		UnitSuper unit = index.getUnitType(); 
+    		text.concat(unit.getName() +"("+ index.getHealth() +"/"+ unit.getHealthMax() +"), ");
+    	}
+    	return text;
+    }
+   
 
 }
