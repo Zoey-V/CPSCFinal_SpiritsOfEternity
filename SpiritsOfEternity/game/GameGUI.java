@@ -12,6 +12,7 @@ package game;
 
 import java.awt.EventQueue;
 
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -42,16 +43,30 @@ public class GameGUI extends JFrame {
 	private JTextArea EnemyUnitInfo;
 	private JButton menu1;
 	private JButton menu2;
-	private JButton menu3;
+	/*
 	private JButton SAVE;
 	private JButton LOAD;
 	private JButton CLOSE;
-	int menuState=1;
+	*/
+	private static int menuState=1;
 	static private String combatLog;
 	
 	public static void updateCombatLog(String text) {
 		combatLog.concat(text+"\n");
 	}
+	public static void buttonAction(int numba){
+		if(menuState == 1) {
+			if(Player.ActiveUnit.getMoveIndex(numba) != null && Player.ActiveUnit.getMoveIndex(numba).getStamina() > 0) {
+				EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(numba).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));     
+				Player.ActiveUnit.getMoveIndex(numba).useStamina();
+			}
+		}else if(menuState ==2) {
+			if(Player.getTeamIndex(numba) != null && Player.getActiveUnitIndex() != numba) {
+				Player.swapActiveUnit(numba);
+			}
+		}
+	}
+	
 	public static void main(String[] args) {
         //game.play();
 		
@@ -89,41 +104,23 @@ public class GameGUI extends JFrame {
 		BattleLog.setBounds(10, 10, 120, 250);
 		contentPane.add(BattleLog);
 		
-		JButton action1 = new JButton("move1");
+		action1 = new JButton("move1");
 		action1.setBounds(165, 290, 100, 80);
 		action1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
-				if(menuState == 1) {
-					if(Player.ActiveUnit.getMoveIndex(1) != null && Player.ActiveUnit.getMoveIndex(1).getStamina() > 0) {
-						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(1).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));     
-						Player.ActiveUnit.getMoveIndex(1).useStamina();
-					}
-				}else if(menuState ==2) {
-					if(Player.getTeamIndex(1) != null && Player.getActiveUnitIndex() != 1) {
-						Player.swapActiveUnit(1);
-					}
-				}
+				buttonAction(0);
 				
 				updateSceneDisplay();
 			}
 		});
 		contentPane.add(action1);
 		
-		JButton action2 = new JButton("move2");
+		action2 = new JButton("move2");
 		action2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
-				if(menuState == 1) {
-					if(Player.ActiveUnit.getMoveIndex(2) != null && Player.ActiveUnit.getMoveIndex(2).getStamina() > 0) {
-						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(2).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
-						Player.ActiveUnit.getMoveIndex(2).useStamina();
-					}
-				}else if(menuState ==2) {
-					if(Player.getTeamIndex(2) != null && Player.getActiveUnitIndex() != 2) {
-						Player.swapActiveUnit(2);
-					}
-				}
+				buttonAction(1);
 				
 				
 				updateSceneDisplay();
@@ -136,16 +133,7 @@ public class GameGUI extends JFrame {
 		action3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
-				if(menuState == 3) {
-					if(Player.ActiveUnit.getMoveIndex(3) != null && Player.ActiveUnit.getMoveIndex(3).getStamina() > 0) {
-						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(3).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
-						Player.ActiveUnit.getMoveIndex(3).useStamina();
-					}
-				}else if(menuState ==2) {
-					if(Player.getTeamIndex(3) != null && Player.getActiveUnitIndex() != 3) {
-						Player.swapActiveUnit(3);
-					}
-				}
+				buttonAction(2);
 				
 				updateSceneDisplay();
 			}
@@ -156,17 +144,8 @@ public class GameGUI extends JFrame {
 		action4 = new JButton("move4");
 		action4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-
-				if(menuState == 1) {
-					if(Player.ActiveUnit.getMoveIndex(4) != null && Player.ActiveUnit.getMoveIndex(4).getStamina() > 0) {
-						EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(4).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));
-						Player.ActiveUnit.getMoveIndex(4).useStamina();
-					}
-				}else if(menuState ==2) {
-					if(Player.getTeamIndex(4) != null && Player.getActiveUnitIndex() != 4) {
-						Player.swapActiveUnit(4);
-					}
-				}
+				
+				buttonAction(3);
 				
 				updateSceneDisplay();
 			}
@@ -268,14 +247,10 @@ public class GameGUI extends JFrame {
 	
 
 	public void updateSceneDisplay() {
+		Player player = new Player();
 		Unit playerUnit = Player.getActiveUnit();
 		Unit enemyUnit = CombatHandler.getEnemyUnit();
 		//menu states: 0 = main, 1 = move select, 2 = swap select, 3 = save/load popup
-		
-		//something to fill battle log in event handler
-		//or battle engine?
-		//idk consolidate it somewhere for race conditions
-		//then also have to handle the active mon (in battle engine) and read it to here
 		
 		BattleLog.setText(combatLog);
 		
@@ -318,25 +293,25 @@ public class GameGUI extends JFrame {
 		//if swapping, show available units
 		if(menuState == 2) {
 			if(Player.getTeamIndex(1) != null) {
-				action1.setText(Player.getTeamIndex(1).getUnitType().getName());
+				action1.setText(Player.getTeamIndex(0).getUnitType().getName());
 			}else {
 				action1.setText("");
 			}
 			
 			if(Player.getTeamIndex(2) != null) {
-				action2.setText(Player.getTeamIndex(2).getUnitType().getName());
+				action2.setText(Player.getTeamIndex(1).getUnitType().getName());
 			}else {
 				action2.setText("");
 			}
 			
 			if(Player.getTeamIndex(3) != null) {
-				action3.setText(Player.getTeamIndex(3).getUnitType().getName());
+				action3.setText(Player.getTeamIndex(2).getUnitType().getName());
 			}else {
 				action3.setText("");
 			}
 			
 			if(Player.getTeamIndex(4) != null) {
-				action4.setText(Player.getTeamIndex(4).getUnitType().getName());
+				action4.setText(Player.getTeamIndex(3).getUnitType().getName());
 			}else {
 				action4.setText("");
 			}

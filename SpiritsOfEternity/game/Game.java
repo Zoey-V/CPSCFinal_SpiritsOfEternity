@@ -3,16 +3,14 @@ package game;
 import java.util.Scanner;
 
 public class Game {
-    private Player player;
 
     public Game() {
-        player = new Player();
-
+       
     }
     public static void play() {
-    	
-    	while(true) {
-    		
+    	for(int i=0;i<10;i++) {
+    		System.out.println(Player.teamString());
     	}
+    	
     }
 }

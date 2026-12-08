@@ -1,20 +1,26 @@
 package game;
 
 import java.util.List;
+import java.util.Arrays;
 import units.*;
 import moves.*;
 
 public class Unit  {
 	UnitSuper unitType;
 	int health;
-	List<Moves> movelist;
-	List<MovesSuper> learnable; //unusued w/o level system
+	List<Moves> movelist = Arrays.asList(null,null,null,null);
+	List<MovesSuper> learnable; 
 	boolean allegiance;
 	
 	public Unit(UnitSuper bunny, boolean isFriendly) {
 		this.unitType = bunny; //because every unit is legally a type of bunny in-lore. Not even joking anymore that's canon as of now.
 		this.health = unitType.getHealthMax();
-		this.movelist = unitType.getMoves(); 
+		int index = 0;
+		for(MovesSuper move : unitType.getMoves()) {
+			if(move == null) continue;
+			this.movelist.set(index, new Moves(move));
+			index++;
+		}
 		this.allegiance = isFriendly;
     }
 	

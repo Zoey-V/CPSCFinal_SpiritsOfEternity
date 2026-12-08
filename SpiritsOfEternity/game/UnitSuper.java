@@ -13,7 +13,7 @@ public abstract class UnitSuper {
 	private int speed = 7;
 	private String name = "bunny"; 
 	private int ID;
-	private List<Moves> movelist = Arrays.asList(null,null,null,null); 
+	private List<MovesSuper> movelist = Arrays.asList(null,null,null,null); 
 	//only learnables were intended for the Super but Minimum Viable Product comes first
 	
 	//Default case is the Immortal But Improbably Weak Bnnuy <3
@@ -21,16 +21,15 @@ public abstract class UnitSuper {
 	//and me trying to patch it
 	
 	//if add move learning, add List<MovesSuper> learn to parameters
-	public UnitSuper(int ID, String name, int element, int healthMax, int powerSpirit, int powerPhys, int defenceSpirit, int defencePhys, int speed, List<Moves> moves) {
+	public UnitSuper(int ID, String name, int element, int healthMax, int powerSpirit, int powerPhys, int defenceSpirit, int defencePhys, int speed, List<MovesSuper> moves) {
 		this.name = name;
 		this.ID = ID;
 		//ID currently does not matter, WILL matter if I can get csv indexing up for unit loading
 		//unit stats are hardcoded anyways so... classes work for now.
 		
-		//horrible solution to this to get min via prod
-		this.movelist = moves; 
+		//horrible solution to this to get min via prod 
 		int index=0;
-		for(Moves move : moves) {
+		for(MovesSuper move : moves) {
 			this.movelist.set(index, move);
 			index++;
 		}
@@ -65,5 +64,5 @@ public abstract class UnitSuper {
 	public int getSpiritPower() { return powerSpirit; }
 	public int getPhysicalPower() { return powerPhys; }
 	
-	public List<Moves> getMoves() { return movelist; }
+	public List<MovesSuper> getMoves() { return movelist; }
 }
