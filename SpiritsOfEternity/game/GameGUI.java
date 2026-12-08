@@ -43,11 +43,23 @@ public class GameGUI extends JFrame {
 	private JTextArea EnemyUnitInfo;
 	private JButton menu1;
 	private JButton menu2;
+	private static boolean gameWon = false;
+	private static boolean gameLost = false;
+	private static String victoryText = "";
 	/*
 	private JButton SAVE;
 	private JButton LOAD;
 	private JButton CLOSE;
 	*/
+	public static void Win() {
+		gameWon=true;
+		victoryText = "YOU WIN!!";
+	}
+	public static void Lose() {
+		gameLost=true;
+		victoryText = "You Lost! Try again :^3";
+	}
+	
 	private static int menuState=1;
 	static private String combatLog="";
 	
@@ -59,8 +71,9 @@ public class GameGUI extends JFrame {
 		button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
-				buttonAction(numba);
-				
+				if(!gameWon && !gameLost) {
+					buttonAction(numba);
+				}
 				updateSceneDisplay();
 			}
 		});
@@ -305,6 +318,6 @@ public class GameGUI extends JFrame {
 			}
 		}
 		
-		
+		HoverTextDescription.setText(victoryText);
 	}
 }

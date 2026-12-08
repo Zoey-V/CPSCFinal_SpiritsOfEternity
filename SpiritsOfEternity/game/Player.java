@@ -22,6 +22,15 @@ public class Player {
     public static Unit getTeamIndex(int index) {return Team.get(index);}
     public static List<Unit> getTeam() {return Team;}
     
+    public static boolean teamAlive() {	
+		for(Unit unit:Team) {
+			if(unit == null) continue;
+			if(unit.isAlive()) return true;
+		}
+		return false;
+	}
+    
+    
     public static void swapActiveUnit(int index) {ActiveUnit = Team.get(index);}
     public static String teamString() {
     	String text = "";

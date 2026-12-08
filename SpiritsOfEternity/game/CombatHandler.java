@@ -29,6 +29,15 @@ public class CombatHandler {
     	return text;
     }
 	
+	public static boolean teamAlive() {
+		
+		for(Unit unit:Team) {
+			if(unit == null) continue;
+			if(unit.isAlive()) return true;
+		}
+		return false;
+	}
+	
 	public static void takeTurn() {
 		Unit unit = enemyUnit;
 		UnitSuper unitType = enemyUnit.getUnitType();

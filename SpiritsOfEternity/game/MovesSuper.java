@@ -39,7 +39,7 @@ public abstract class MovesSuper {
         	}else{
         		result = (int) (power*(userPower/100));
         	}
-        	//does 20% more or less damage at random
+        	//does 20% more or less damage at random, 5% chance at either
         	int crit = rand.nextInt(20);
         	if(crit==19) {
         		result *= 1.2;
@@ -53,23 +53,27 @@ public abstract class MovesSuper {
         	GameGUI.updateCombatLog(target.getUnitType().getName() + " took " + result + " damage!");
         	if(target.getHealth() <= 0) {
         		if(target.allegiance) {
-        			boolean swapped = false;
         			for(Unit unit:Player.getTeam()) {
+        				if(unit == null) continue;
         				if(unit.isAlive()) {
         					Player.swapActiveUnit(Player.getTeam().indexOf(unit));
-        					swapped = true;
         					break;
+        				}
+        				if(!Player.teamAlive()) {
+        					GameGUI.Lose();
         				}
         			}
         		}else {
-        			boolean swapped = false;
         			for(Unit unit:CombatHandler.getEnemyTeam()) {
+        				if(unit == null) continue;
         				if(unit.isAlive()) {
         					CombatHandler.swapActiveUnit(CombatHandler.getEnemyTeam().indexOf(unit));
-        					swapped = true;
         					break;
         				}
         			}
+        			if(!CombatHandler.teamAlive()) {
+    					GameGUI.Win();
+    				}
         		}
         		
         		GameGUI.updateCombatLog(target.getUnitType().getName() + " perished!!");
