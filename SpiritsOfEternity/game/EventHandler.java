@@ -4,15 +4,17 @@
 
 package game;
 
+import java.util.List;
 import java.util.ArrayList;
+
 public class EventHandler {
-	private static ArrayList<CombatEvent> queue;
+	private static List<CombatEvent> queue = new ArrayList<>();
 	
     public static void main(String[] args) {
     	
     }
     
-    public static void handleQueue(ArrayList<CombatEvent> events) {
+    public static void handleQueue(List<CombatEvent> events) {
     	//creates and handles event queues in combat <3
     	events.sort((a, b) -> Integer.compare( b.getSpeed(), a.getSpeed()));
     	

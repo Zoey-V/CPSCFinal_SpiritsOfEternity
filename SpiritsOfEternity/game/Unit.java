@@ -25,7 +25,12 @@ public class Unit  {
     }
 	
 	public void dealDamage(int damage) {this.health -= Math.abs(damage);}
-	public void Heal(int healing) {this.health += Math.abs(healing);} 
+	public void Heal(int healing) {
+		this.health += Math.abs(healing);
+		if(this.health > unitType.getHealthMax()) {
+			this.health = unitType.getHealthMax();
+		}
+	} 
 	public void resetHealth() {this.health = unitType.getHealthMax();} 
 	public UnitSuper getUnitType() {return this.unitType;}
 	public int getHealth() {return this.health;}

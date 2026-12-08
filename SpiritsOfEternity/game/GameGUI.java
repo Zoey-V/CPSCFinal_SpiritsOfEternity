@@ -49,20 +49,37 @@ public class GameGUI extends JFrame {
 	private JButton CLOSE;
 	*/
 	private static int menuState=1;
-	static private String combatLog;
+	static private String combatLog="";
 	
 	public static void updateCombatLog(String text) {
 		combatLog.concat(text+"\n");
 	}
-	public static void buttonAction(int numba){
+	
+	public void initButton(int numba, JButton button, int[] bounds) {
+		button.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				buttonAction(numba);
+				
+				updateSceneDisplay();
+			}
+		});
+		button.setBounds(bounds[0],bounds[1],bounds[2],bounds[3]);
+		contentPane.add(button);
+	}
+	
+	public void buttonAction(int numba){
 		if(menuState == 1) {
 			if(Player.ActiveUnit.getMoveIndex(numba) != null && Player.ActiveUnit.getMoveIndex(numba).getStamina() > 0) {
 				EventHandler.addEvent(new CombatEvent(Player.ActiveUnit.getMoveIndex(numba).getMove(), Player.ActiveUnit.getUnitType().getSpeed(),Player.ActiveUnit, CombatHandler.getEnemyUnit()));     
 				Player.ActiveUnit.getMoveIndex(numba).useStamina();
+				
+				CombatHandler.takeTurn();
 			}
-		}else if(menuState ==2) {
+		}else if(menuState == 2) {
 			if(Player.getTeamIndex(numba) != null && Player.getActiveUnitIndex() != numba) {
 				Player.swapActiveUnit(numba);
+				CombatHandler.takeTurn();
 			}
 		}
 	}
@@ -99,67 +116,35 @@ public class GameGUI extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		
 		BattleLog = new JTextArea();
+		BattleLog.setLineWrap(true);
+		BattleLog.setEditable(false);
 		BattleLog.setBounds(10, 10, 120, 250);
 		contentPane.add(BattleLog);
 		
+		
 		action1 = new JButton("move1");
-		action1.setBounds(165, 290, 100, 80);
-		action1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				buttonAction(0);
-				
-				updateSceneDisplay();
-			}
-		});
-		contentPane.add(action1);
+		initButton(0, action1, new int[] {165, 290, 100, 80});
+		
 		
 		action2 = new JButton("move2");
-		action2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				buttonAction(1);
-				
-				
-				updateSceneDisplay();
-			}
-		});
-		action2.setBounds(275, 290, 100, 80);
-		contentPane.add(action2);
+		initButton(1, action2, new int[] {275, 290, 100, 80});
 		
 		action3 = new JButton("move3");
-		action3.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				buttonAction(2);
-				
-				updateSceneDisplay();
-			}
-		});
-		action3.setBounds(165, 380, 100, 80);
-		contentPane.add(action3);
-		
+		initButton(2, action3, new int[] {165, 380, 100, 80});
+
 		action4 = new JButton("move4");
-		action4.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				buttonAction(3);
-				
-				updateSceneDisplay();
-			}
-		});
-		action4.setBounds(275, 380, 100, 80);
-		contentPane.add(action4);
+		initButton(3, action4, new int[] {275, 380, 100, 80});
 
 		
 		PlayerTeamInfo = new JTextField();
+		PlayerTeamInfo.setEditable(false);
 		PlayerTeamInfo.setColumns(10);
 		PlayerTeamInfo.setBounds(165, 230, 360, 30);
 		contentPane.add(PlayerTeamInfo);
 		
 		EnemyTeamInfo = new JTextField();
+		EnemyTeamInfo.setEditable(false);
 		EnemyTeamInfo.setColumns(10);
 		EnemyTeamInfo.setBounds(150, 10, 360, 30);
 		contentPane.add(EnemyTeamInfo);
@@ -251,7 +236,10 @@ public class GameGUI extends JFrame {
 		Unit playerUnit = Player.getActiveUnit();
 		Unit enemyUnit = CombatHandler.getEnemyUnit();
 		//menu states: 0 = main, 1 = move select, 2 = swap select, 3 = save/load popup
+		//Title screen & save/load will be added when propper data handling for non-hardcoded encounters and teams is added
+		//alongside accouterment functionalities.
 		
+		//battlelog not displaying properly. Will fix in next version.
 		BattleLog.setText(combatLog);
 		
 		PlayerUnitInfo.setText(playerUnit.getUnitType().getName()+"\n"+playerUnit.getHealth()+"/"+playerUnit.getUnitType().getHealthMax());
@@ -265,26 +253,26 @@ public class GameGUI extends JFrame {
 		
 	    //name moves if menu has moves open
 		if(menuState == 1) {
-			if(playerUnit.getMoveIndex(1) != null) {
-				action1.setText(playerUnit.getMoveIndex(1).getName());
+			if(playerUnit.getMoveIndex(0) != null) {
+				action1.setText(playerUnit.getMoveIndex(0).getName());
 			}else {
 				action1.setText("");
 			}
 			
-			if(playerUnit.getMoveIndex(2) != null) {
-				action2.setText(playerUnit.getMoveIndex(2).getName());
+			if(playerUnit.getMoveIndex(1) != null) {
+				action2.setText(playerUnit.getMoveIndex(1).getName());
 			}else {
 				action2.setText("");
 			}
 			
-			if(playerUnit.getMoveIndex(3) != null) {
-				action3.setText(playerUnit.getMoveIndex(3).getName());
+			if(playerUnit.getMoveIndex(2) != null) {
+				action3.setText(playerUnit.getMoveIndex(2).getName());
 			}else {
 				action3.setText("");
 			}
 			
-			if(playerUnit.getMoveIndex(4) != null) {
-				action4.setText(playerUnit.getMoveIndex(4).getName());
+			if(playerUnit.getMoveIndex(3) != null) {
+				action4.setText(playerUnit.getMoveIndex(3).getName());
 			}else {
 				action4.setText("");
 			}
@@ -292,30 +280,31 @@ public class GameGUI extends JFrame {
 
 		//if swapping, show available units
 		if(menuState == 2) {
-			if(Player.getTeamIndex(1) != null) {
+			if(Player.getTeamIndex(0) != null) {
 				action1.setText(Player.getTeamIndex(0).getUnitType().getName());
 			}else {
 				action1.setText("");
 			}
 			
-			if(Player.getTeamIndex(2) != null) {
+			if(Player.getTeamIndex(1) != null) {
 				action2.setText(Player.getTeamIndex(1).getUnitType().getName());
 			}else {
 				action2.setText("");
 			}
 			
-			if(Player.getTeamIndex(3) != null) {
+			if(Player.getTeamIndex(2) != null) {
 				action3.setText(Player.getTeamIndex(2).getUnitType().getName());
 			}else {
 				action3.setText("");
 			}
 			
-			if(Player.getTeamIndex(4) != null) {
+			if(Player.getTeamIndex(3) != null) {
 				action4.setText(Player.getTeamIndex(3).getUnitType().getName());
 			}else {
 				action4.setText("");
 			}
 		}
+		
 		
 	}
 }

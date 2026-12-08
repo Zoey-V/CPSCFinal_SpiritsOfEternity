@@ -22,16 +22,20 @@ public abstract class MovesSuper {
     public void execute(Unit user, Unit target){
     	int result;
     	int userPower = isPhysical ? user.getUnitType().getPhysicalPower() : user.getUnitType().getSpiritPower();
+    	userPower -= 30;
+    	if(userPower < 0) {
+    		userPower = 0;
+    	}
     	//check move type, assign power as needed
     	
     	//accuracy check
     	Random rand = new Random();
-    	if((rand.nextInt(100)+1) >= accuracy) {
+    	if((rand.nextInt(99)+1) <= accuracy) {
     		//damage calcs. under 50 is detrimental, between 50-200 is non-linear positive scaling, past 200 resumes initial linear scaling.
         	if(userPower<=50) {
         		result = (int) (power*(0.5+(Math.round(userPower/100))));
         	}else if(userPower>50 && userPower<200) {
-        		result = (int) (power*(1+(Math.log(userPower/50)/Math.log(2))));
+        		result = (int) (power*(1+(0.5*(Math.log(userPower/50)/Math.log(2)))));
         	}else{
         		result = (int) (power*(userPower/100));
         	}
@@ -78,4 +82,5 @@ public abstract class MovesSuper {
     public int getPower() { return power; }
     public int getAccuracy() { return accuracy; }
     public int getStamina() { return maxStamina; }
+    public boolean isPhysical() {return isPhysical;}
 }
