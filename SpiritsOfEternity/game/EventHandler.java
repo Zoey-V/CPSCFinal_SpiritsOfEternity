@@ -20,9 +20,11 @@ public class EventHandler {
     	
     	
     	for(CombatEvent turn : events) {
-    		turn.getMove().execute(turn.getUser(), turn.getTarget());
-    		//yayworlD <3
-    		GameGUI.updateCombatLog(turn.getUser().getUnitType().getName() + " used " + turn.getMove().getName() + " on " + turn.getTarget().getUnitType().getName()+ "!");
+    		if(turn.getUser().isAlive()) {
+    			turn.getMove().execute(turn.getUser(), turn.getTarget());
+        		//yayworlD <3
+        		GameGUI.updateCombatLog(turn.getUser().getUnitType().getName() + " used " + turn.getMove().getName() + " on " + turn.getTarget().getUnitType().getName()+ "!");
+    		}
     	}
     }
     

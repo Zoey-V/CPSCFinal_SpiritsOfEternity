@@ -24,7 +24,12 @@ public class Unit  {
 		this.allegiance = isFriendly;
     }
 	
-	public void dealDamage(int damage) {this.health -= Math.abs(damage);}
+	public void dealDamage(int damage) {
+		this.health -= Math.abs(damage);
+		if(this.health < 0) {
+			this.health = 0;
+		}
+	}
 	public void Heal(int healing) {
 		this.health += Math.abs(healing);
 		if(this.health > unitType.getHealthMax()) {

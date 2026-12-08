@@ -11,7 +11,7 @@ public class Player {
 	//temporary fixed starting team
     //IDs are dummy values because IDS are currently defunct, and if I can fix that I wont need to do this regardless
     
-	static List<Unit> Team = Arrays.asList(new Unit(new Hamadryad(1), true),new Unit(new Lithoform(2), true),new Unit(new Valour(3), true),null);
+	static List<Unit> Team = Arrays.asList(new Unit(new Pyromancer(0), true),new Unit(new Hamadryad(1), true),new Unit(new Lithoform(2), true),new Unit(new Valour(3), true));
     //For when I make this properly flexible
     //List<Unit> Team = Arrays.asList(new Unit[5]);
     //Team.set(xyz)

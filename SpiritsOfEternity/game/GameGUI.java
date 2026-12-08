@@ -53,11 +53,19 @@ public class GameGUI extends JFrame {
 	*/
 	public static void Win() {
 		gameWon=true;
-		victoryText = "YOU WIN!!";
+		if(!Player.teamAlive()) {
+			victoryText = "It's a bunnybunnbunny DRAW!";
+		}else {
+			victoryText = "YOU WIN!!";
+		}
 	}
 	public static void Lose() {
 		gameLost=true;
-		victoryText = "You Lost! Try again :^3";
+		if(!CombatHandler.teamAlive()) {
+			victoryText = "It's a bunnybunnbunny DRAW!";
+		}else {
+			victoryText = "You Lost! Try again :^3";
+		}
 	}
 	
 	private static int menuState=1;
@@ -65,6 +73,27 @@ public class GameGUI extends JFrame {
 	
 	public static void updateCombatLog(String text) {
 		combatLog.concat(text+"\n");
+	}
+	
+	
+	public void updateButton(int index,JButton button) {
+		//name moves if menu has moves open
+				if(menuState == 1) {
+					if(Player.getActiveUnit().getMoveIndex(index) != null) {
+						button.setText("<html>"+Player.getActiveUnit().getMoveIndex(index).getName()+" "+Player.getActiveUnit().getMoveIndex(index).getStamina()+"</html>");
+					}else {
+						button.setText("");
+					}
+				}
+
+				//if swapping, show available units
+				if(menuState == 2) {
+					if(Player.getTeamIndex(index) != null) {
+						button.setText("<html>"+Player.getTeamIndex(index).getUnitType().getName()+" "+Player.getTeamIndex(index).getHealth()+"</html>");
+					}else {
+						button.setText("");
+					}
+				}
 	}
 	
 	public void initButton(int numba, JButton button, int[] bounds) {
@@ -245,7 +274,6 @@ public class GameGUI extends JFrame {
 	
 
 	public void updateSceneDisplay() {
-		Player player = new Player();
 		Unit playerUnit = Player.getActiveUnit();
 		Unit enemyUnit = CombatHandler.getEnemyUnit();
 		//menu states: 0 = main, 1 = move select, 2 = swap select, 3 = save/load popup
@@ -263,61 +291,12 @@ public class GameGUI extends JFrame {
 		
 		EnemyTeamInfo.setText(CombatHandler.teamString());
 		
+	   updateButton(0,action1);
+	   updateButton(1,action2);
+	   updateButton(2,action3);
+	   updateButton(3,action4);
 		
-	    //name moves if menu has moves open
-		if(menuState == 1) {
-			if(playerUnit.getMoveIndex(0) != null) {
-				action1.setText(playerUnit.getMoveIndex(0).getName());
-			}else {
-				action1.setText("");
-			}
-			
-			if(playerUnit.getMoveIndex(1) != null) {
-				action2.setText(playerUnit.getMoveIndex(1).getName());
-			}else {
-				action2.setText("");
-			}
-			
-			if(playerUnit.getMoveIndex(2) != null) {
-				action3.setText(playerUnit.getMoveIndex(2).getName());
-			}else {
-				action3.setText("");
-			}
-			
-			if(playerUnit.getMoveIndex(3) != null) {
-				action4.setText(playerUnit.getMoveIndex(3).getName());
-			}else {
-				action4.setText("");
-			}
-		}
-
-		//if swapping, show available units
-		if(menuState == 2) {
-			if(Player.getTeamIndex(0) != null) {
-				action1.setText(Player.getTeamIndex(0).getUnitType().getName());
-			}else {
-				action1.setText("");
-			}
-			
-			if(Player.getTeamIndex(1) != null) {
-				action2.setText(Player.getTeamIndex(1).getUnitType().getName());
-			}else {
-				action2.setText("");
-			}
-			
-			if(Player.getTeamIndex(2) != null) {
-				action3.setText(Player.getTeamIndex(2).getUnitType().getName());
-			}else {
-				action3.setText("");
-			}
-			
-			if(Player.getTeamIndex(3) != null) {
-				action4.setText(Player.getTeamIndex(3).getUnitType().getName());
-			}else {
-				action4.setText("");
-			}
-		}
-		
+		//You won :3 <3
 		HoverTextDescription.setText(victoryText);
 	}
 }
